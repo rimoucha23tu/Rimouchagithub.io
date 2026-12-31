@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; accent-color: #8B5A2B; }
+  body {
+    margin: 0; padding: 10px;
+    background: transparent;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex; justify-content: center;
+  }
+  .widget {
+    width: 245px;
+    background: #FBF6EE;
+    border: 1.5px solid #DFCCB2;
+    border-radius: 26px;
+    padding: 14px;
+    color: #5C4033;
+    box-shadow: 0 8px 20px rgba(92, 64, 51, 0.08);
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 4px; }
+  .bow { font-size: 16px; color: #8B5A2B; }
+  .title { font-size: 13px; font-weight: bold; color: #7A4B22; }
+  .side-inputs { display: flex; gap: 3px; }
+  .side-inputs input {
+    padding: 2px 4px;
+    border: 1px solid #DFCCB2;
+    border-radius: 8px;
+    background: #FFFDF9;
+    color: #7A4B22;
+    font-size: 9px;
+    text-align: center;
+    outline: none;
+    color-scheme: light;
+  }
+  .side-inputs input[type="text"] { width: 42px; }
+  .side-inputs input[type="time"] { width: 52px; }
+  input::-webkit-calendar-picker-indicator {
+    filter: sepia(100%) saturate(300%) hue-rotate(350deg) brightness(65%);
+    cursor: pointer; width: 10px; height: 10px; padding: 0;
+  }
+  .conv-row {
+    display: flex; gap: 6px; margin-bottom: 8px;
+  }
+  .conv-row input, .conv-row select {
+    padding: 6px 8px;
+    border: 1px solid #DFCCB2;
+    border-radius: 12px;
+    background: #FFFDF9;
+    color: #5C4033;
+    font-size: 12px;
+    font-weight: bold;
+    outline: none;
+    text-align: center;
+  }
+  .conv-row input { width: 48%; }
+  .conv-row select { width: 52%; cursor: pointer; }
+  .res {
+    background: #F4E9D8;
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #6F4E37;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+<div class="widget">
+  <div class="header">
+    <div class="title-wrap">
+      <span class="bow">୨ৎ</span>
+      <span class="title">العملات</span>
+    </div>
+    <div class="side-inputs">
+      <input type="text" value="الأربعاء" placeholder="اليوم">
+      <input type="time" value="10:00">
+    </div>
+  </div>
+  <div class="conv-row">
+    <input type="number" id="amount" value="100" oninput="convert()">
+    <select id="currency" onchange="convert()">
+      <option value="TND">دينار (TND)</option>
+      <option value="EUR">يورو (EUR)</option>
+      <option value="USD">دولار (USD)</option>
+    </select>
+  </div>
+  <div class="res" id="output">≈ 29.80 €  |  31.70 $</div>
+</div>
+
+<script>
+function convert() {
+  const amt = parseFloat(document.getElementById("amount").value) || 0;
+  const cur = document.getElementById("currency").value;
+  let res = "";
+  if (cur === "TND") {
+    res = `≈ ${(amt * 0.298).toFixed(2)} €  |  ${(amt * 0.317).toFixed(2)} $`;
+  } else if (cur === "EUR") {
+    res = `≈ ${(amt * 3.35).toFixed(2)} د.ت  |  ${(amt * 1.06).toFixed(2)} $`;
+  } else {
+    res = `≈ ${(amt * 3.15).toFixed(2)} د.ت  |  ${(amt * 0.94).toFixed(2)} €`;
+  }
+  document.getElementById("output").innerText = res;
+}
+convert();
+</script>
+</body>
+</html>
