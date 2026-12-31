@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; accent-color: #8B5A2B; }
+  body {
+    margin: 0; padding: 10px;
+    background: transparent;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex; justify-content: center;
+  }
+  .widget {
+    width: 245px;
+    background: #FBF6EE;
+    border: 1.5px solid #DFCCB2;
+    border-radius: 26px;
+    padding: 14px;
+    color: #5C4033;
+    box-shadow: 0 8px 20px rgba(92, 64, 51, 0.08);
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 4px; }
+  .bow { font-size: 16px; color: #8B5A2B; }
+  .title { font-size: 13px; font-weight: bold; color: #7A4B22; }
+  .side-inputs { display: flex; gap: 3px; }
+  .side-inputs input {
+    padding: 2px 4px;
+    border: 1px solid #DFCCB2;
+    border-radius: 8px;
+    background: #FFFDF9;
+    color: #7A4B22;
+    font-size: 9px;
+    text-align: center;
+    outline: none;
+    color-scheme: light;
+  }
+  .side-inputs input[type="text"] { width: 42px; }
+  .side-inputs input[type="time"] { width: 52px; }
+  input::-webkit-calendar-picker-indicator {
+    filter: sepia(100%) saturate(300%) hue-rotate(350deg) brightness(65%);
+    cursor: pointer; width: 10px; height: 10px; padding: 0;
+  }
+  .result {
+    background: #F4E9D8;
+    border-radius: 18px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .next-prayer { font-size: 15px; font-weight: bold; color: #6F4E37; }
+  .countdown { font-size: 11.5px; color: #9C6F44; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="widget">
+  <div class="header">
+    <div class="title-wrap">
+      <span class="bow">୨ৎ</span>
+      <span class="title">الصلاة • نابل</span>
+    </div>
+    <div class="side-inputs">
+      <input type="text" value="الأربعاء" placeholder="اليوم">
+      <input type="time" id="timeInput" value="14:30" onchange="calcPrayer()">
+    </div>
+  </div>
+  <div class="result">
+    <div class="next-prayer" id="prayerName">صلاة العصر (15:15)</div>
+    <div class="countdown" id="timeLeft">المتبقي: 45 دقيقة</div>
+  </div>
+</div>
+
+<script>
+function calcPrayer() {
+  const prayers = [
+    { name: "الفجر", time: "05:50" },
+    { name: "الظهر", time: "12:25" },
+    { name: "العصر", time: "15:15" },
+    { name: "المغرب", time: "17:20" },
+    { name: "العشاء", time: "18:50" }
+  ];
+  const val = document.getElementById("timeInput").value;
+  if (!val) return;
+  const [h, m] = val.split(":").map(Number);
+  const nowMins = h * 60 + m;
+
+  let next = prayers[0];
+  let diff = (5 * 60 + 50 + 1440) - nowMins;
+
+  for (let p of prayers) {
+    const [ph, pm] = p.time.split(":").map(Number);
+    const pMins = ph * 60 + pm;
+    if (pMins > nowMins) {
+      next = p;
+      diff = pMins - nowMins;
+      break;
+    }
+  }
+  const hrs = Math.floor(diff / 60);
+  const mins = diff % 60;
+  document.getElementById("prayerName").innerText = "صلاة " + next.name + " (" + next.time + ")";
+  document.getElementById("timeLeft").innerText = "المتبقي: " + (hrs > 0 ? hrs + " س و " : "") + mins + " د";
+}
+calcPrayer();
+</script>
+</body>
+</html>
